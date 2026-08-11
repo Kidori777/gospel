@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인생의 비밀 — The Mystery of Human Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-vivid: #5DC520;
+  --green-mid:   #7ED940;
+  --green-lime:  #AAEE50;
+  --green-dark:  #2A6010;
+  --green-deep:  #1A4A08;
+  --gold:        #D4A820;
+  --gold-light:  #F0CC60;
+  --cream:       #FAFAF2;
+  --ink:         #1A1A12;
+  --muted:       #556040;
+  --white:       #FFFFFF;
+  --soul-blue:   #4488CC;
+  --spirit-gold: #E8C040;
+  --body-warm:   #D48050;
+  --sin-dark:    #3A1A1A;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height: 100vh;
+  background: linear-gradient(160deg, #2A7A08 0%, #5DC520 45%, #AAEE50 80%, #D4F080 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  position: relative; overflow: hidden;
+}
+
+.hero-ring{
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  animation: expandRing 6s ease-out infinite;
+}
+.hero-ring:nth-child(1){ width:200px; height:200px; animation-delay:0s; }
+.hero-ring:nth-child(2){ width:400px; height:400px; animation-delay:1.5s; }
+.hero-ring:nth-child(3){ width:650px; height:650px; animation-delay:3s; }
+.hero-ring:nth-child(4){ width:950px; height:950px; animation-delay:4.5s; }
+
+@keyframes expandRing{
+  0%  { opacity:0.6; transform:scale(0.8); }
+  100%{ opacity:0;   transform:scale(1.2); }
+}
+
+.hero-eyebrow{
+  font-size: 12px; font-weight:700; letter-spacing:5px;
+  color: rgba(255,255,255,0.8);
+  background: rgba(0,0,0,0.15);
+  padding: 7px 20px; border-radius:40px;
+  margin-bottom: 32px;
+  opacity:0; animation: fadeUp .8s .2s forwards;
+}
+
+.hero h1{
+  font-family: 'Noto Sans KR', sans-serif; font-weight: 800;
+  font-size: clamp(64px, 18vw, 120px);
+  line-height: 1.0;
+  color: white;
+  text-shadow: 0 6px 40px rgba(0,80,0,0.4), 0 2px 0 rgba(0,0,0,0.2);
+  opacity:0; animation: fadeUp .9s .4s forwards;
+}
+.hero h1 em{
+  font-style:normal;
+  color: var(--gold-light);
+  -webkit-text-stroke: 1px rgba(180,120,0,0.4);
+}
+
+.hero-en{
+  font-size: clamp(13px, 3vw, 18px);
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 3px; margin-top:16px;
+  opacity:0; animation: fadeUp .8s .6s forwards;
+}
+
+.hero-lead{
+  margin-top: 48px;
+  max-width: 460px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 28px 32px;
+  font-size: 16px; line-height: 2;
+  color: rgba(255,255,255,0.95);
+  opacity:0; animation: fadeUp .9s .8s forwards;
+}
+.hero-lead strong{ color: white; font-weight:900; text-shadow: 0 1px 8px rgba(0,0,0,0.3); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,0.5); }
+
+.scroll-hint{
+  position:absolute; bottom:32px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.6); font-size:12px; letter-spacing:2px;
+  opacity:0; animation: fadeUp .8s 1.2s forwards;
+}
+.scroll-arrow{
+  width:20px; height:20px;
+  border-right:2px solid rgba(255,255,255,0.6);
+  border-bottom:2px solid rgba(255,255,255,0.6);
+  transform:rotate(45deg);
+  animation: bounce 1.5s infinite;
+}
+
+/* ── SECTION WRAPPER ── */
+.section-wrap{
+  max-width: 720px; margin: 0 auto; padding: 0 24px;
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{
+  opacity:0; transform:translateY(36px);
+  transition: opacity .8s cubic-bezier(.22,.68,0,.99), transform .8s cubic-bezier(.22,.68,0,.99);
+}
+.reveal.visible{ opacity:1; transform:translateY(0); }
+
+/* ── CHAPTER LABEL ── */
+.chapter-label{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:700; letter-spacing:4px;
+  color: var(--green-dark);
+  margin-bottom:16px;
+}
+.chapter-label::before{
+  content:'';
+  display:inline-block; width:28px; height:2px;
+  background: var(--green-vivid);
+  border-radius:2px;
+}
+.chapter-sub{
+  font-size:13px; color:var(--muted); margin-top:-12px; margin-bottom:24px;
+}
+.fall-card .chapter-sub, .cross-card .chapter-sub{ color:rgba(255,255,255,.55); }
+
+/* ── INTRO BLOCK ── */
+.intro-block{
+  text-align:center; padding:20px 0 8px;
+}
+.intro-q{
+  font-size:16px; line-height:2; color:#3A4A28; margin-bottom:20px;
+}
+.intro-covenant{
+  font-size:15px; line-height:2; color:#3A4A28; margin-bottom:20px;
+}
+.intro-covenant strong{ color:var(--green-dark); }
+.intro-keyq{
+  font-family:'Nanum Myeongjo',serif; font-size:17px; color:var(--green-dark);
+  margin:28px 0 8px; font-weight:700;
+}
+.intro-keys-line{
+  font-size:14px; color:var(--muted);
+}
+
+/* ── CARD BASE ── */
+.card{
+  background:white;
+  border-radius:28px;
+  padding:48px 40px;
+  box-shadow: 0 8px 60px rgba(40,80,10,.07);
+  position:relative; overflow:hidden;
+  margin: 48px 0;
+}
+.card::before{
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, var(--green-vivid), var(--green-lime), var(--gold));
+}
+
+.sub-h{
+  font-size:15px; font-weight:700; color:var(--green-dark); margin:28px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.sub-h .n{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; border-radius:50%; background:var(--green-vivid);
+  color:white; font-size:11px; flex-shrink:0;
+}
+.fall-card .sub-h, .cross-card .sub-h{ color: var(--gold-light); }
+.fall-card .sub-h .n{ background:var(--gold); color:#3A2000; }
+.cross-card .sub-h .n{ background:#7ABCDB; color:#0A2030; }
+
+/* ── SECTION: 하나님의 계획 / 창조 (KEY 01) ── */
+.plan-card{ background: white; }
+
+.plan-diagram{
+  display:flex; justify-content:center; align-items:center;
+  margin: 32px 0;
+}
+.circle-diagram{ position:relative; width:200px; height:200px; }
+
+.plan-text{
+  font-size: 16px; line-height:2; color:#3A3A30;
+}
+.plan-text strong{ color: var(--green-dark); }
+
+.key-verse{
+  margin-top:24px;
+  border-left:4px solid var(--green-vivid);
+  padding-left:16px;
+  font-family:'Nanum Myeongjo',serif;
+  font-size:15px; color:#445530; line-height:1.9; font-style:italic;
+}
+.key-verse .ref{ display:block; margin-top:6px; font-size:12px; color:#7A8868; font-style:normal; }
+
+/* ── 사람 3부분 (영/혼/몸) ── */
+.three-parts{
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:28px 0;
+}
+.part-item{
+  border-radius:16px; padding:20px 16px; text-align:center;
+  transition: transform .3s;
+}
+.part-item:hover{ transform:translateY(-6px); }
+.part-item.spirit{
+  background: linear-gradient(135deg,#E8F4FC,#D0E8F8);
+  border:2px solid #7ABCDB;
+}
+.part-item.soul{
+  background: linear-gradient(135deg,#F4F0FC,#EAE0F8);
+  border:2px solid #9A80C8;
+}
+.part-item.body{
+  background: linear-gradient(135deg,#FDF4E8,#F8E8D0);
+  border:2px solid #D4905A;
+}
+.part-icon{ margin-bottom:10px; }
+.part-name{
+  font-size:14px; font-weight:700; margin-bottom:6px;
+}
+.part-item.spirit .part-name{ color:#2A6088; }
+.part-item.soul   .part-name{ color:#5A3A98; }
+.part-item.body   .part-name{ color:#904820; }
+.part-desc{ font-size:12px; line-height:1.7; color:#666; }
+
+/* ── SECTION: 사람의 타락 (KEY 02) ── */
+.fall-card{
+  background: linear-gradient(160deg,#2A1A1A 0%,#3A2020 100%);
+  color:white;
+}
+.fall-card .chapter-label{ color:rgba(255,200,100,.8); }
+.fall-card .chapter-label::before{ background:var(--gold); }
+
+.fall-diagram{
+  display:flex; justify-content:center; margin:32px 0;
+}
+
+.fall-text{ font-size:16px; line-height:2; color:rgba(255,255,255,.85); }
+.fall-text strong{ color: var(--gold-light); }
+
+/* two natures contrast */
+.two-natures{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0;
+}
+.nature-item{
+  border-radius:16px; padding:20px; text-align:center;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+}
+.nature-item.good{ border-color:rgba(170,238,80,.3); }
+.nature-item.evil{ border-color:rgba(220,80,80,.3); }
+.nature-title{ font-size:13px; font-weight:700; margin-bottom:8px; }
+.nature-item.good .nature-title{ color:var(--green-lime); }
+.nature-item.evil .nature-title{ color:#E88080; }
+.nature-desc{ font-size:12.5px; color:rgba(255,255,255,.7); line-height:1.8; }
+
+.sin-impact{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;
+}
+.sin-item{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px; padding:20px;
+}
+.sin-item-title{
+  font-size:13px; font-weight:700; color:var(--gold-light); margin-bottom:8px;
+}
+.sin-item-desc{ font-size:13px; color:rgba(255,255,255,.7); line-height:1.8; }
+
+.no-escape-box{
+  margin-top:24px; text-align:center; padding:18px 20px;
+  background:rgba(220,80,80,.08); border:1px solid rgba(220,80,80,.25); border-radius:14px;
+  font-size:13.5px; color:rgba(255,220,220,.85); line-height:1.9;
+}
+
+/* ── SECTION: 그리스도의 구속 (KEY 03) ── */
+.cross-card{
+  background: linear-gradient(160deg,#1A2A3A 0%,#2A3A50 100%);
+  color:white;
+}
+.cross-card .chapter-label{ color:rgba(180,210,255,.8); }
+.cross-card .chapter-label::before{ background:#7ABCDB; }
+
+.cross-diagram{ display:flex; justify-content:center; margin:32px 0; }
+
+.cross-text{ font-size:16px; line-height:2; color:rgba(255,255,255,.88); }
+.cross-text strong{ color:#A8D4FF; }
+
+.atonement-steps{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px;
+}
+.atonement-step{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; padding:18px 14px; text-align:center;
+  transition:all .3s;
+}
+.atonement-step:hover{
+  background:rgba(255,255,255,.12);
+  transform:translateY(-4px);
+}
+.atonement-step .icon{ margin-bottom:10px; }
+.atonement-step .s-title{
+  font-size:13px; font-weight:700; color:#A8D4FF; margin-bottom:6px;
+}
+.atonement-step .s-desc{
+  font-size:12px; color:rgba(255,255,255,.65); line-height:1.7;
+}
+
+/* ── SECTION: 하나님의 분배 / 거듭남 (KEY 04) ── */
+.rebirth-card{
+  background: linear-gradient(160deg,#F0FAF0,#E8F8E0);
+}
+
+.rebirth-text{ font-size:16px; line-height:2; color:#2A3A20; }
+.rebirth-text strong{ color:var(--green-dark); }
+
+.rebirth-diagram{ display:flex; justify-content:center; margin:32px 0; }
+
+.two-becomes{
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  margin:24px 0; flex-wrap:wrap;
+}
+.become-pill{
+  background:white; border:1.5px solid var(--green-vivid); border-radius:40px;
+  padding:10px 18px; font-size:13px; color:var(--green-dark); font-weight:700;
+  box-shadow:0 4px 14px rgba(40,80,10,.08);
+}
+.become-arrow{ color:var(--green-vivid); font-size:18px; }
+
+.rebirth-benefits{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;
+}
+.benefit-item{
+  background:white;
+  border-radius:16px; padding:20px;
+  box-shadow:0 4px 20px rgba(40,80,10,.08);
+  border-left:4px solid var(--green-vivid);
+  transition:transform .3s;
+}
+.benefit-item:hover{ transform:translateY(-4px); }
+.benefit-title{ font-size:14px; font-weight:700; color:var(--green-dark); margin-bottom:6px; }
+.benefit-desc{ font-size:13px; line-height:1.8; color:#556050; }
+
+.glorified-box{
+  margin-top:28px;
+  background:rgba(93,197,32,.08);
+  border:1px solid rgba(93,197,32,.25);
+  border-radius:20px; padding:28px;
+  text-align:center;
+}
+.glorified-word{
+  font-weight:700;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:clamp(22px,5.6vw,34px);
+  color:var(--green-dark);
+  margin-bottom:12px;
+}
+.glorified-desc{ font-size:14px; color:#3A4A2A; line-height:1.9; }
+
+.conclusion-box{
+  margin-top:24px;
+  background:rgba(93,197,32,.08);
+  border:2px solid rgba(93,197,32,.22);
+  border-radius:16px; padding:24px 28px;
+}
+.conclusion-item{
+  font-size:15px; line-height:2; color:var(--green-deep);
+  font-weight:700; padding:4px 0;
+}
+.conclusion-item::before{
+  content:'✦ ';
+  color:var(--green-vivid);
+}
+
+/* ── RESPONSE SECTION (이제 당신은 무엇을 해야 합니까) ── */
+.response-card{
+  background: linear-gradient(160deg,#FFF8E8,#FFF0D0);
+}
+.response-card .chapter-label{ color:#A87A10; }
+.response-card .chapter-label::before{ background:var(--gold); }
+
+.response-lead{ font-size:15.5px; line-height:2; color:#4A3A10; margin-bottom:8px; }
+
+.response-steps{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;
+}
+.response-step{
+  background:white; border-radius:18px; padding:22px 20px;
+  box-shadow:0 6px 24px rgba(150,110,10,.08);
+  border-top:3px solid var(--gold);
+  position:relative;
+}
+.response-step .r-n{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:26px; border-radius:50%; background:var(--gold);
+  color:#3A2600; font-size:12px; font-weight:900; margin-bottom:12px;
+}
+.response-step .r-title{ font-size:14.5px; font-weight:700; color:#7A5000; margin-bottom:8px; }
+.response-step .r-desc{ font-size:12.5px; color:#6A5A38; line-height:1.85; }
+.response-step .r-verse{ font-size:11px; color:#A88030; margin-top:8px; }
+
+/* ── PRAYER SECTION ── */
+.prayer-section{
+  background: linear-gradient(160deg,#2A4A18,#3A6020);
+  border-radius:32px; padding:64px 40px;
+  text-align:center; color:white;
+  position:relative; overflow:hidden;
+  margin:48px 0;
+}
+.prayer-section::before{
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 50% 30%,rgba(180,255,60,.08),transparent 60%);
+}
+
+.prayer-title{
+  font-weight:700;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:clamp(18px,5vw,26px);
+  color:var(--green-lime);
+  margin-bottom:32px; line-height:1.5;
+}
+
+.prayer-box{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:24px; padding:36px 32px;
+  position:relative;
+}
+.prayer-box::before{
+  content:'기 도';
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  background:var(--green-lime); color:#1A3A08;
+  font-size:12px; font-weight:900; letter-spacing:3px;
+  padding:5px 20px; border-radius:20px;
+}
+.prayer-text{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:clamp(15px,3.5vw,18px); line-height:2.3;
+  color:rgba(255,255,255,.92);
+}
+.prayer-text em{ color:var(--green-lime); font-style:normal; font-weight:700; }
+
+/* ── CONTACT ── */
+.contact-footer{
+  text-align:center; padding:48px 24px 80px;
+  max-width:480px; margin:0 auto;
+}
+.contact-church{
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:22px; color:var(--green-dark); margin-bottom:8px;
+}
+.contact-url{ color:var(--green-vivid); font-weight:700; font-size:16px; }
+.contact-tel{ color:var(--muted); font-size:14px; margin-top:6px; }
+
+/* ── DIVIDER ── */
+.divider{
+  display:flex; align-items:center; gap:16px;
+  padding:8px 24px; max-width:720px; margin:0 auto;
+}
+.divider-line{
+  flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,#B8D890,transparent);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(24px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+@keyframes bounce{
+  0%,100%{ transform:rotate(45deg) translateY(0); }
+  50%    { transform:rotate(45deg) translateY(6px); }
+}
+@keyframes spin{
+  from{ transform:rotate(0deg); }
+  to  { transform:rotate(360deg); }
+}
+@keyframes pulse{
+  0%,100%{ transform:scale(1); }
+  50%    { transform:scale(1.06); }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:540px){
+  .card{ padding:32px 20px; margin:32px 0; }
+  .three-parts,.sin-impact,.atonement-steps,
+  .rebirth-benefits,.two-natures,.response-steps{ grid-template-columns:1fr; }
+  .prayer-section{ padding:40px 20px; }
+  .prayer-box{ padding:28px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-eyebrow">THE MYSTERY OF HUMAN LIFE</div>
+  <h1>인생의<br><em>비밀</em></h1>
+  <p class="hero-en">The Mystery of Human Life</p>
+
+  <div class="hero-lead">
+    당신은 자신이 왜 이 세상에 생존하고 있으며<br>
+    인생의 목적이 무엇인가를<br>
+    질문한 적이 있습니까?<br>
+    여기에 그 비밀을 열어주는<br>
+    <strong>네 개의 열쇠가 있습니다.</strong>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ════ INTRO: 하나님의 계획 ════ -->
+<div class="section-wrap">
+<div class="intro-block reveal">
+  <p class="intro-q">당신은 자신이 왜 이 세상에 생존하고 있으며 인생의 목적이 무엇인가를 질문한 적이 있습니까? 여기에 그 비밀을 열어주는 열쇠가 있습니다.</p>
+  <p class="intro-covenant"><strong>하나님은 계획을 가지고 계십니다.</strong> 이 계획을 성경에서는 <strong>하나님의 경륜</strong>이라고 부릅니다. 하나님의 경륜은 사람의 근원과 종말과 생존의 의미를 설명해 줍니다.</p>
+  <p class="intro-keyq">어떻게 하나님의 경륜을 알 수 있습니까?</p>
+  <p class="intro-keys-line">하나님은 당신으로 하여금 하나님의 경륜을 열 수 있도록 네 개의 열쇠를 준비하셨습니다.</p>
+</div>
+</div>
+
+<!-- ════ KEY 1: 하나님의 창조 ════ -->
+<div class="divider"><div class="divider-line"></div><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="#5DC520" stroke-width="1.5" fill="none"/><circle cx="10" cy="10" r="3" fill="#5DC520"/></svg><div class="divider-line"></div></div>
+
+<div class="section-wrap">
+<div class="card plan-card reveal">
+  <div class="chapter-label">KEY 01 · 첫 번째 열쇠</div>
+  <h2 style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(24px,6vw,36px);color:var(--green-dark);margin-bottom:4px;">하나님의 창조</h2>
+  <p class="chapter-sub">(인류 생존의 비밀을 열어줌)</p>
+
+  <div class="sub-h"><span class="n">1</span>사람에게 하나님의 형상이 있음</div>
+  <p class="plan-text">
+    장갑이 손의 형상대로 만들어진 목적은 손을 담기 위한 것입니다. 마찬가지로 <strong>사람이 하나님의 형상대로 창조된 목적은 하나님을 담기 위한 것</strong>입니다.
+  </p>
+  <blockquote class="key-verse">하나님께서 말씀하셨다. “우리가 우리의 형상대로 우리의 모양에 따라 사람을 만듭시다.”<span class="ref">창세기 1장 26절</span></blockquote>
+
+  <div class="sub-h"><span class="n">2</span>사람은 그릇임</div>
+  <p class="plan-text">
+    <strong>우리는 하나님의 그릇이고, 하나님은 우리의 내용이 되십니다.</strong> 하나님께서 또 영광에 이르도록 예비하신 긍휼의 그릇들에 대하여 그분의 영광의 풍성을 알게 하고자 하셨습니다.
+  </p>
+  <blockquote class="key-verse">하나님께서 또 영광에 이르도록 예비하신 긍휼의 그릇들에 대하여 그분의 영광의 풍성을 알게 하고자 하셨을지라도 어찌하겠습니까? 이 그릇은 우리입니다.<span class="ref">로마서 9장 23~24절</span></blockquote>
+
+  <div class="sub-h"><span class="n">3</span>사람을 분석함</div>
+  <div class="plan-diagram">
+    <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="110" cy="110" r="100" stroke="#D4905A" stroke-width="2.5" fill="#FDF4EC" opacity=".9"/>
+      <circle cx="110" cy="110" r="72" stroke="#9A80C8" stroke-width="2.5" fill="#F4F0FC" opacity=".9"/>
+      <circle cx="110" cy="110" r="44" stroke="#4A9ACA" stroke-width="2.5" fill="#EAF4FC" opacity=".9"/>
+      <circle cx="110" cy="110" r="22" fill="#5DC520" opacity=".9"/>
+      <text x="110" y="106" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" font-weight="700" fill="white">하나님</text>
+      <text x="110" y="120" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(255,255,255,.8)">GOD</text>
+      <text x="110" y="73" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#4A9ACA" font-weight="700">영</text>
+      <text x="110" y="56" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#7A60A8">혼</text>
+      <text x="110" y="34" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#C07040">몸</text>
+      <path d="M110 88 L110 68" stroke="#5DC520" stroke-width="2" marker-end="url(#arr1)"/>
+      <defs>
+        <marker id="arr1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#5DC520"/>
+        </marker>
+      </defs>
+      <text x="178" y="114" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#C07040" font-weight="700">사람</text>
+    </svg>
+  </div>
+
+  <p class="plan-text">성경은 하나님의 그릇인 사람을 <strong>영과 혼과 몸</strong>의 세 부분으로 분석했습니다.</p>
+  <div class="three-parts">
+    <div class="part-item spirit">
+      <div class="part-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="15" stroke="#4A9ACA" stroke-width="2" fill="rgba(74,154,202,.1)"/>
+          <path d="M18 8 L20 15 L27 15 L21 19.5 L23.5 27 L18 22 L12.5 27 L15 19.5 L9 15 L16 15 Z" fill="#4A9ACA" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="part-name">영 (靈)</div>
+      <div class="part-desc">가장 깊은 부분으로서 영적인 층에 속하고, 하나님께 속한 것들을 접합니다</div>
+    </div>
+    <div class="part-item soul">
+      <div class="part-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="15" stroke="#9A80C8" stroke-width="2" fill="rgba(154,128,200,.1)"/>
+          <circle cx="18" cy="14" r="5" stroke="#9A80C8" stroke-width="1.5" fill="rgba(154,128,200,.2)"/>
+          <path d="M10 28 Q10 20 18 20 Q26 20 26 28" stroke="#9A80C8" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="part-name">혼 (魂)</div>
+      <div class="part-desc">정신으로서 심리적인 층에 속하고, 정신적인 세계의 사물을 접하기에 비교적 심오합니다</div>
+    </div>
+    <div class="part-item body">
+      <div class="part-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="15" stroke="#D4905A" stroke-width="2" fill="rgba(212,144,90,.1)"/>
+          <rect x="14" y="8" width="8" height="20" rx="4" stroke="#D4905A" stroke-width="1.5" fill="rgba(212,144,90,.2)"/>
+          <line x1="10" y1="18" x2="14" y2="18" stroke="#D4905A" stroke-width="1.5"/>
+          <line x1="22" y1="18" x2="26" y2="18" stroke="#D4905A" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="part-name">몸 (體)</div>
+      <div class="part-desc">신체로서 생리적인 층에 속하고, 물질적인 세계의 사물을 접하기에 가장 낮은 것입니다</div>
+    </div>
+  </div>
+  <blockquote class="key-verse" style="border-left-color:var(--green-vivid);">여러분의 영과 혼과 몸이 온전하게 보존되어,<span class="ref">데살로니가전서 5장 23절</span></blockquote>
+
+  <div class="sub-h"><span class="n">4</span>하나님의 경륜</div>
+  <p class="plan-text">
+    하나님은 사람의 영 안에 들어와 사람의 내용과 만족이 되기 원하십니다. 당신이 피조된 것은 다만 뱃속에 음식을 담기 위한 것이 아니고, 두뇌 속에 학문을 담기 위한 것도 아니며, <strong>당신의 영 안에 하나님을 담기 위한 것</strong>입니다.
+  </p>
+</div>
+</div>
+
+<!-- ════ KEY 2: 사람의 타락 ════ -->
+<div class="divider"><div class="divider-line"></div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2 L10 18 M2 8 L18 8" stroke="#C04040" stroke-width="2" stroke-linecap="round"/></svg><div class="divider-line"></div></div>
+
+<div class="section-wrap">
+<div class="card fall-card reveal">
+  <div class="chapter-label">KEY 02 · 두 번째 열쇠</div>
+  <h2 style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(24px,6vw,36px);color:var(--gold-light);margin-bottom:4px;">사람의 타락</h2>
+  <p class="chapter-sub">(인성의 선악의 비밀을 열어 줌)</p>
+
+  <div class="sub-h"><span class="n">1</span>사람의 두 성품</div>
+  <p class="fall-text">
+    사람은 하나님의 형상대로 창조되었기 때문에 누구든지 하나님의 선한 성품에 부합되는 진(眞)·선(善)·미(美)·지(智)·인(仁)·용(勇) 등의 미덕이 있습니다. 그러나 사람 속에는 또한 「악한 성품」과 「선한 성품」의 싸움이 있습니다. 성경에서는 이 「악의 성품」을 <strong>죄</strong>라고 부릅니다.
+  </p>
+  <div class="two-natures">
+    <div class="nature-item good">
+      <div class="nature-title">선한 성품</div>
+      <div class="nature-desc">진(眞) · 선(善) · 미(美)<br>지(智) · 인(仁) · 용(勇)</div>
+    </div>
+    <div class="nature-item evil">
+      <div class="nature-title">악한 성품 — 죄</div>
+      <div class="nature-desc">사람으로 하여금<br>자기 원대로 하지 못하게 함</div>
+    </div>
+  </div>
+
+  <div class="sub-h"><span class="n">2</span>죄</div>
+  <p class="fall-text">
+    사람 속에 있는 죄는 사람으로 하여금 자기 원대로 하지 못하게 합니다. 누구도 질투나 살인하기를 원치 않으며 누구도 난폭하거나 음란하기를 원치 않습니다. 그러나 누구도 이런 「악한 성품」에서 벗어날 길이 없습니다.
+  </p>
+  <blockquote class="key-verse" style="border-left-color:var(--gold); color:rgba(255,255,255,.85);">내 안에, 곧 내 육체 안에 선한 것이 거하지 않는 것을 내가 압니다. 왜냐하면 원하는 것은 나에게 있으나 선을 행하는 것은 없기 때문입니다.<span class="ref" style="color:rgba(255,255,255,.5);">로마서 7장 18절</span></blockquote>
+  <blockquote class="key-verse" style="border-left-color:var(--gold); color:rgba(255,255,255,.85); margin-top:14px;">만일 내가 원하지 않는 것을 행한다면, 그것을 행하는 자는 더 이상 내가 아니라 내 안에 거하는 죄입니다.<span class="ref" style="color:rgba(255,255,255,.5);">로마서 7장 20절</span></blockquote>
+
+  <div class="sub-h"><span class="n">3</span>사람의 타락</div>
+  <p class="fall-text">죄가 사람 속에 들어옴으로 사람을 타락하게 했습니다.</p>
+
+  <!-- Fall diagram: sin entering -->
+  <div class="fall-diagram">
+    <svg width="240" height="180" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="100" r="72" stroke="rgba(200,150,100,.5)" stroke-width="2" stroke-dasharray="6 4" fill="rgba(80,40,20,.2)"/>
+      <circle cx="140" cy="100" r="48" stroke="rgba(180,130,100,.5)" stroke-width="2" stroke-dasharray="6 4" fill="rgba(60,30,15,.25)"/>
+      <circle cx="140" cy="100" r="26" stroke="rgba(200,100,80,.6)" stroke-width="2" fill="rgba(80,20,20,.35)"/>
+      <rect x="90" y="4" width="50" height="28" rx="8" fill="#C03030"/>
+      <text x="115" y="22" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="13" font-weight="900" fill="white">죄</text>
+      <path d="M115 32 L130 72" stroke="#C03030" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrd)"/>
+      <defs>
+        <marker id="arrd" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 Z" fill="#C03030"/>
+        </marker>
+      </defs>
+      <text x="140" y="104" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="rgba(200,100,80,.8)" font-weight="700">영 (죽음)</text>
+      <text x="140" y="68" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(200,160,80,.7)">혼</text>
+      <text x="140" y="40" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(180,120,80,.7)">몸</text>
+      <text x="28" y="58" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(255,200,80,.6)" font-weight="700">하나님</text>
+      <line x1="68" y1="80" x2="90" y2="92" stroke="rgba(255,200,80,.25)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="20" y="108" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(255,100,80,.6)">연결 끊김</text>
+    </svg>
+  </div>
+
+  <div class="sin-impact">
+    <div class="sin-item">
+      <div class="sin-item-title">① 영을 죽게 함</div>
+      <div class="sin-item-desc">그런데 여러분은 허물과 죄들 가운데서 죽어 있었습니다 — 엡 2:1</div>
+    </div>
+    <div class="sin-item">
+      <div class="sin-item-title">② 생각으로 배반하게 함</div>
+      <div class="sin-item-desc">악한 행실 때문에 여러분의 생각 안에서 그분과 원수들이었습니다 — 골 1:21</div>
+    </div>
+    <div class="sin-item" style="grid-column:1 / -1;">
+      <div class="sin-item-title">③ 몸으로 범죄하게 함</div>
+      <div class="sin-item-desc">죄가 여러분의 죽을 몸 안에서 왕 노릇을 하지 못하도록 하여 몸의 정욕에 순종하지 않도록 하십시오 — 롬 6:12</div>
+    </div>
+  </div>
+
+  <div class="sub-h"><span class="n">4</span>사람은 스스로 구원하지 못함</div>
+  <div class="no-escape-box">
+    옛적부터 사람들은 온갖 방법으로 죄에서 벗어나려고 했지만, 선행, 교육, 도덕, 주문을 외우는 것, 종교가 사람을 죄에서 구원하지 못합니다. 인생의 참 모습은 <strong style="color:#FFDCDC;">선과 악이 서로 싸우는 그림</strong>입니다.
+  </div>
+</div>
+</div>
+
+<!-- ════ KEY 3: 그리스도의 구속 ════ -->
+<div class="divider"><div class="divider-line"></div><svg width="16" height="22" viewBox="0 0 16 24"><rect x="6" y="0" width="4" height="24" rx="2" fill="#7ABCDB"/><rect x="0" y="6" width="16" height="4" rx="2" fill="#7ABCDB"/></svg><div class="divider-line"></div></div>
+
+<div class="section-wrap">
+<div class="card cross-card reveal">
+  <div class="chapter-label">KEY 03 · 세 번째 열쇠</div>
+  <h2 style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(22px,5.5vw,34px);color:#A8D4FF;margin-bottom:4px;">그리스도의 구속</h2>
+  <p class="chapter-sub">(「하나님-사람」의 삶의 비밀을 열어 줌)</p>
+
+  <div class="sub-h"><span class="n">1</span>그리스도는 누구입니까</div>
+  <p class="cross-text">
+    그리스도는 인생의 문제를 해결하기 위해 하나님께로부터 이 세상에 보내심 받은 구주이십니다. 그분은 삼일(삼위일체) 하나님의 구체적인 표현이시며, 또한 육신으로 나타나신바 된 하나님이십니다. 그러므로 그분은 완전한 하나님이시며 온전한 사람이십니다. 그분은 <strong>하나님-사람</strong>이십니다!
+  </p>
+  <blockquote class="key-verse" style="border-left-color:#7ABCDB; color:rgba(255,255,255,.85);">신격의 모든 충만이 몸을 지니신 그리스도 안에 거합니다.<span class="ref" style="color:rgba(255,255,255,.5);">골로새서 2장 9절</span></blockquote>
+  <blockquote class="key-verse" style="border-left-color:#7ABCDB; color:rgba(255,255,255,.85); margin-top:14px;">말씀은 곧 하나님이시니라 … 말씀께서 육체가 되시어 우리 가운데 장막을 치시니, 은혜와 실재가 충만하였다.<span class="ref" style="color:rgba(255,255,255,.5);">요한복음 1장 1절, 14절</span></blockquote>
+
+  <div class="sub-h"><span class="n">2</span>「하나님-사람」의 죽으심</div>
+  <p class="cross-text">
+    「하나님-사람」인 그분은 하나님의 구속을 완성하기 위하여 <strong>십자가에 못 박혀 죽으셨습니다.</strong> 그분은 세 가지 신분으로 죽으셨습니다.
+  </p>
+
+  <div class="cross-diagram">
+    <svg width="280" height="180" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="90" r="22" fill="rgba(90,180,90,.25)" stroke="rgba(100,220,80,.5)" stroke-width="2"/>
+      <text x="30" y="86" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(180,255,120,.9)" font-weight="700">하나</text>
+      <text x="30" y="99" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(180,255,120,.9)" font-weight="700">님</text>
+      <rect x="128" y="50" width="10" height="80" rx="3" fill="rgba(200,220,255,.7)"/>
+      <rect x="108" y="68" width="50" height="10" rx="3" fill="rgba(200,220,255,.7)"/>
+      <text x="133" y="46" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(200,220,255,.7)">십자가</text>
+      <text x="133" y="148" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(200,220,255,.5)">죽으심</text>
+      <circle cx="250" cy="90" r="22" fill="rgba(180,120,80,.2)" stroke="rgba(200,150,100,.4)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="250" y="94" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="rgba(220,180,140,.8)">사람</text>
+      <path d="M52 82 Q90 50 120 68" stroke="rgba(200,220,255,.5)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrc)"/>
+      <path d="M148 68 Q180 50 228 82" stroke="rgba(200,220,255,.5)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrc)"/>
+      <defs>
+        <marker id="arrc" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="rgba(200,220,255,.5)"/>
+        </marker>
+      </defs>
+      <text x="78" y="48" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(180,255,120,.7)">성육신</text>
+      <text x="194" y="48" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(180,255,120,.7)">구속</text>
+      <path d="M133 130 Q133 160 250 110" stroke="rgba(255,220,80,.4)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arre)"/>
+      <defs>
+        <marker id="arre" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="rgba(255,220,80,.4)"/>
+        </marker>
+      </defs>
+      <text x="196" y="168" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" fill="rgba(255,220,80,.6)">부활·생명 주심</text>
+    </svg>
+  </div>
+
+  <div class="atonement-steps">
+    <div class="atonement-step">
+      <div class="icon">
+        <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 6 C10 6 6 11 6 16 C6 22 15 27 15 27 C15 27 24 22 24 16 C24 11 20 6 15 6 Z" stroke="rgba(200,220,255,.6)" stroke-width="1.5" fill="rgba(200,220,255,.12)"/></svg>
+      </div>
+      <div class="s-title">하나님의 어린양</div>
+      <div class="s-desc">그분의 죽으심은 사람의 죄를 제하셨습니다 — 요 1:29</div>
+    </div>
+    <div class="atonement-step">
+      <div class="icon">
+        <svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 26 Q15 4 22 26" stroke="rgba(200,220,255,.6)" stroke-width="2" fill="none"/><circle cx="15" cy="8" r="3" fill="rgba(200,220,255,.6)"/></svg>
+      </div>
+      <div class="s-title">들린바 된 놋뱀</div>
+      <div class="s-desc">옛 뱀 곧 사탄을 폐하고, 죄의 본성을 처리했습니다 — 요 3:14</div>
+    </div>
+    <div class="atonement-step">
+      <div class="icon">
+        <svg width="30" height="30" viewBox="0 0 30 30"><ellipse cx="15" cy="17" rx="6" ry="9" stroke="rgba(200,220,255,.6)" stroke-width="1.5" fill="rgba(200,220,255,.12)"/><line x1="15" y1="8" x2="15" y2="4" stroke="rgba(200,220,255,.5)" stroke-width="1.5"/></svg>
+      </div>
+      <div class="s-title">한 알의 밀알</div>
+      <div class="s-desc">그분의 죽으심은 거룩한 생명을 해방했습니다 — 요 12:24</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════ KEY 4: 하나님의 분배 ════ -->
+<div class="divider"><div class="divider-line"></div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2 C5 2 2 6 2 10 C2 14 5 18 10 18 C15 18 18 14 18 10" stroke="#5DC520" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 6 L18 10 L14 14" stroke="#5DC520" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="divider-line"></div></div>
+
+<div class="section-wrap">
+<div class="card rebirth-card reveal">
+  <div class="chapter-label">KEY 04 · 네 번째 열쇠</div>
+  <h2 style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(24px,6vw,36px);color:var(--green-dark);margin-bottom:4px;">하나님의 분배</h2>
+  <p class="chapter-sub" style="color:var(--muted);">(주 예수를 믿는 비밀을 열어줌)</p>
+
+  <div class="sub-h"><span class="n">1</span>그리스도의 두 번 「되심」</div>
+  <p class="rebirth-text">
+    하나님이 육신이 「되어」 사람으로 나신 분을 예수라고 칭합니다. 주님이 죽은 자 가운데 부활하여 그 영 「되신」 분을 <strong>생명주는 영</strong>이라 칭합니다. 이 영은 「생명주는 영」이므로 생명을 가지고서 그분을 믿는 자 안에 분배하십니다.
+  </p>
+  <div class="two-becomes">
+    <div class="become-pill">말씀이 육체가 되심 — 요 1:14</div>
+    <span class="become-arrow">→</span>
+    <div class="become-pill">생명 주는 영이 되심 — 고전 15:45</div>
+  </div>
+  <blockquote class="key-verse">하나님의 아들이 있는 사람에게는 생명이 있고, 하나님의 아들이 없는 사람에게는 생명이 없습니다.<span class="ref">요한일서 5장 12절</span></blockquote>
+
+  <div class="sub-h"><span class="n">2</span>사람을 거듭나게 함</div>
+  <div class="rebirth-diagram">
+    <svg width="240" height="200" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="110" r="82" stroke="#D4905A" stroke-width="2" fill="#FDF4EC" opacity=".7"/>
+      <circle cx="120" cy="110" r="56" stroke="#9A80C8" stroke-width="2" fill="#F4F0FC" opacity=".8"/>
+      <circle cx="120" cy="110" r="32" stroke="#4A9ACA" stroke-width="2" fill="#EAF4FC" opacity=".9"/>
+      <circle cx="120" cy="110" r="18" fill="#5DC520" opacity=".9"/>
+      <text x="120" y="107" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" font-weight="700" fill="white">하나</text>
+      <text x="120" y="119" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="9" font-weight="700" fill="white">님</text>
+      <text x="120" y="83" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#4A9ACA" font-weight="700">영 (살아남)</text>
+      <text x="120" y="62" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#7A60A8">혼</text>
+      <text x="120" y="36" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#C07040">몸</text>
+      <path d="M120 92 L120 78" stroke="#5DC520" stroke-width="1.5" marker-end="url(#arrg)"/>
+      <defs><marker id="arrg" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#5DC520"/></marker></defs>
+      <text x="120" y="16" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#3A8020" font-weight="700">거듭남 — 두 번째 출생</text>
+    </svg>
+  </div>
+
+  <p class="rebirth-text">
+    사람은 첫 번째 출생으로 육신의 생명을 얻었습니다. 사람이 그리스도에게서 하나님의 생명을 얻는 것은 두 번째 출생으로서, 성경은 이것을 <strong>「거듭남」</strong>이라고 칭합니다.
+  </p>
+
+  <div class="rebirth-benefits">
+    <div class="benefit-item">
+      <div class="benefit-title">교육과 개선으로는 불가능</div>
+      <div class="benefit-desc">돼지가 양의 왕국에서 양의 삶을 살려면 교육과 개선과 규율로는 할 수 없고, 반드시 양의 생명이 있어야 합니다 — 요 3:3</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-title">반드시 생명을 받아들여야</div>
+      <div class="benefit-desc">사람이 하나님의 왕국에 속하고 거룩한 삶을 사는 것도 반드시 하나님의 생명을 받아들여야 합니다 — 벧전 1:3</div>
+    </div>
+  </div>
+
+  <div class="sub-h"><span class="n">3</span>그리스도인의 의미</div>
+  <p class="rebirth-text">
+    그리스도인은 하나님의 분배를 받아들인 사람들입니다. 하나님은 먼저 그분 자신을 우리 영 안에 분배하시고, 다시 우리 영으로부터 우리 혼에까지 확장하시며, 마지막으로는 우리의 영과 혼과 몸이 하나님으로 충만되고 하나님으로 적셔지게 합니다. 성경은 이런 결과를 <strong>「영광스럽게 됨」</strong>이라고 합니다.
+  </p>
+
+  <div class="glorified-box">
+    <div class="glorified-word">영광스럽게 됨</div>
+    <div class="glorified-desc">
+      하나님께서 미리 아신 사람들을 그분의 아들과 같은 형상을 이루게 하시려고 미리 정하셨습니다.<br>
+      미리 정하신 그들을 부르셨고, 부르신 그들을 의롭다 하셨고, 의롭다 하신 그들을 영광스럽게 하셨습니다.
+      <span style="display:block; margin-top:10px; font-size:12px; color:#6A7A58;">로마서 8장 29~30절</span>
+    </div>
+  </div>
+
+  <div class="conclusion-box">
+    <div class="conclusion-item">이것이 인생의 목적입니다!</div>
+    <div class="conclusion-item">이것이 그리스도인의 의미입니다!</div>
+    <div class="conclusion-item">이것이 하나님이 당신을 위하여 정하신 계획입니다!</div>
+  </div>
+</div>
+</div>
+
+<!-- ════ RESPONSE: 이제 당신은 무엇을 해야 합니까 ════ -->
+<div class="divider"><div class="divider-line"></div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10 L8 14 L16 5" stroke="#D4A820" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="divider-line"></div></div>
+
+<div class="section-wrap">
+<div class="card response-card reveal">
+  <div class="chapter-label">지금, 당신의 응답</div>
+  <h2 style="font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(24px,6vw,36px);color:#7A5000;margin-bottom:16px;">이제 당신은<br>무엇을 해야 합니까?</h2>
+
+  <div class="response-steps">
+    <div class="response-step">
+      <div class="r-n">1</div>
+      <div class="r-title">하나님께 마음을 돌이킴 — 회개</div>
+      <div class="r-desc">회개란 과거의 틀린 것을 통회하는 것이 아니라 「생각을 바꾸는 것」입니다. 이전에 당신은 하나님께 등을 돌리고 살았습니다. 이제 주 예수님의 말씀을 들으십시오. “회개하십시오. 천국이 가까이 왔습니다.”</div>
+      <div class="r-verse">마태복음 4장 17절</div>
+    </div>
+    <div class="response-step">
+      <div class="r-n">2</div>
+      <div class="r-title">믿음 — 영접함</div>
+      <div class="r-desc">믿음은 수긍하거나 동의하거나 감상하는 것이 아닙니다. 믿는 것은 곧 영접하는 것입니다. 그분을 영접한 사람들, 곧 그분의 이름을 믿는 모든 사람에게는 하나님의 자녀가 되는 권위를 주셨습니다.</div>
+      <div class="r-verse">요한복음 1장 12절</div>
+    </div>
+    <div class="response-step">
+      <div class="r-n">3</div>
+      <div class="r-title">시인함 — 부름</div>
+      <div class="r-desc">그리스도인이 되는 것은 공개적인 문제이므로, 하나님은 「마음」으로 믿는 것과 「입」으로 시인하는 것을 요구하십니다. 누구든지 주님의 이름을 부르는 사람은 구원을 받을 것입니다.</div>
+      <div class="r-verse">로마서 10장 9절, 13절</div>
+    </div>
+    <div class="response-step">
+      <div class="r-n">4</div>
+      <div class="r-title">침례받음 — 간증</div>
+      <div class="r-desc">침례는 사람 앞에서 간증하는 것입니다. 침례로 말미암아 하나님은 우리를 사탄의 왕국에서 하나님의 왕국으로 옮기셨습니다.</div>
+      <div class="r-verse">마가복음 16장 16절, 요한복음 3장 5절</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════ PRAYER ════ -->
+<div class="section-wrap">
+<div class="prayer-section reveal">
+  <div class="prayer-title">
+    이제 당신이<br>기도하기 바랍니다.
+  </div>
+  <div class="prayer-box">
+    <p class="prayer-text">
+      주 예수여! 저는 <em>죄인</em>입니다.<br>
+      저에게는 당신이 필요합니다.<br>
+      제 죄를 제하여 주시고<br>
+      제 <em>영 안에 들어오소서.</em><br>
+      하나님의 생명이 충만케 되도록<br>
+      저를 충만케 하소서.<br>
+      이제 당신을 저의 <em>구주와 생명으로</em> 영접합니다.<br>
+      당신께 제 자신을 드립니다.<br>
+      주 예수의 이름으로 기도합니다.<br><br>
+      <em>아멘!</em>
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- ════ CONTACT ════ -->
+<div class="contact-footer">
+  <div class="contact-church">부산교회 2구역</div>
+  <div class="contact-url">www.busanch.org</div>
+  <div class="contact-tel">연락처 : 010-9362-7642</div>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.1});
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
