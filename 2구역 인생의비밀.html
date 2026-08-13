@@ -477,6 +477,8 @@ body{
 }
 .contact-url{ color:var(--green-vivid); font-weight:700; font-size:16px; }
 .contact-tel{ color:var(--muted); font-size:14px; margin-top:6px; }
+.contact-tel-link{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(85,96,64,.4); transition:color .2s; }
+.contact-tel-link:hover, .contact-tel-link:active{ color:var(--green-dark); }
 
 /* ── DIVIDER ── */
 .divider{
@@ -936,7 +938,7 @@ body{
 <div class="contact-footer">
   <div class="contact-church">부산교회 2구역</div>
   <div class="contact-url">www.busanch.org</div>
-  <div class="contact-tel">연락처 : 010-9362-7642</div>
+  <div class="contact-tel">연락처 : <a href="tel:010-9362-7642" class="contact-tel-link">010-9362-7642</a></div>
 </div>
 
 <script>
